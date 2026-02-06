@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let players = [
+    "P001-Quang Hai-Tiền vệ",
+    "P002-Tien Linh-Tiền đạo",
+    "P003-Van Hau-Hậu vệ",
+    "P004-Cong Phuong-Tiền đạo",
+    "P005-Bui Tan Truong-Thủ môn"
+];
+
+function getAllPositions() {
+    let positions = [];
+
+    for (let i = 0; i < players.length; i++) {
+        let parts = players[i].split("-");
+        let position = parts[2];
+
+        let existed = false;
+        for (let j = 0; j < positions.length; j++) {
+            if (positions[j] === position) {
+                existed = true;
+                break;
+            }
+        }
+
+        if (!existed) {
+            positions.push(position);
+        }
+    }
+
+    return positions;
+}
+
+function findPlayersWithLongestName() {
+    let longestName = "";
+
+    for (let i = 0; i < players.length; i++) {
+        let parts = players[i].split("-");
+        let name = parts[1];
+
+        if (name.length > longestName.length) {
+            longestName = name;
+        }
+    }
+
+    return longestName;
+}
+
+function countPlayersStartingWithLetter(letter) {
+    let count = 0;
+    let target = letter.toLowerCase();
+
+    for (let i = 0; i < players.length; i++) {
+        let parts = players[i].split("-");
+        let name = parts[1].toLowerCase();
+
+        if (name[0] === target) {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+let positions = getAllPositions();
+console.log("Các vị trí trong đội:");
+console.log(positions);
+
+let longestName = findPlayersWithLongestName();
+console.log(`Cầu thủ có tên dài nhất: ${longestName}`);
+
+let countC = countPlayersStartingWithLetter("C");
+console.log(`Số cầu thủ có tên bắt đầu bằng chữ C: ${countC}`);
+
+    </script>
+</body>
+</html>
